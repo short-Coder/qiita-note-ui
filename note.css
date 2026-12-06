@@ -1,7 +1,5 @@
-/* ===== Qiita → note風UI =====
- * Qiitaのクラス名はビルドごとにハッシュ化されるため、
- * 安定している要素名・id・部分一致セレクタを中心に書いています。
- * 崩れた箇所は DevTools で確認して、このファイルだけ直せばOKです。
+/* ===== Qiita → note風UI（割合指定版） =====
+ * px は使わず、%・em・rem で指定しています。
  */
 
 html.qn-on {
@@ -9,9 +7,9 @@ html.qn-on {
   --qn-text: #222222;
   --qn-sub: #808080;
   --qn-line: #e6e6e6;
-  --qn-accent: #41c9b4;       /* noteのグリーン */
+  --qn-accent: #41c9b4;
   --qn-code-bg: #f5f5f5;
-  --qn-width: 700px;
+  --qn-width: 70%;          /* 本文の幅（画面に対する割合） */
 }
 
 /* ---- 全体 ---- */
@@ -23,11 +21,11 @@ html.qn-on body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---- ヘッダー（noteのように白く薄く） ---- */
+/* ---- ヘッダー ---- */
 html.qn-on header {
   background: var(--qn-bg) !important;
   color: var(--qn-text) !important;
-  border-bottom: 1px solid var(--qn-line) !important;
+  border-bottom: 0.0625rem solid var(--qn-line) !important;
   box-shadow: none !important;
 }
 html.qn-on header a,
@@ -47,74 +45,67 @@ html.qn-on nav[aria-label*="目次"] {
   display: none !important;
 }
 
-/* ---- レイアウト ----
- * main は広いままにして、幅の制限は記事(article)だけにかける。
- * これで中の横並びレイアウトが潰れず、記事が中央に収まる。
- */
+/* ---- レイアウト：横並びを解除して縦積みにする ---- */
 html.qn-on main {
-  max-width: none !important;
+  display: block !important;
   width: 100% !important;
-  margin: 0 auto !important;
-  padding: 32px 16px 96px !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 2% 0 6% !important;
   background: transparent !important;
   box-sizing: border-box !important;
 }
 
-/* main 直下〜1段下の横並びコンテナを中央寄せにする */
 html.qn-on main > div,
-html.qn-on main > div > div {
-  max-width: none !important;
-  min-width: 0 !important;
-  justify-content: center !important;
-}
-
-/* 記事本体：幅を確保しつつ、note風の細めカラムにする */
-html.qn-on article {
-  flex: 1 1 var(--qn-width) !important;
-  width: 100% !important;
-  max-width: var(--qn-width) !important;
-  min-width: 0 !important;
-  margin-inline: auto !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-}
-
-/* 記事カード類のフラット化 */
-html.qn-on main > div,
+html.qn-on main > div > div,
 html.qn-on main section {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   border-radius: 0 !important;
 }
 
-/* ---- 左のいいね・ストック縦ボタンは控えめに ---- */
-html.qn-on main > div > div:first-child:not(:has(article)) {
-  flex: 0 0 auto !important;
-  width: auto !important;
+/* 記事本体：画面幅に対して割合で指定 */
+html.qn-on article {
+  display: block !important;
+  width: var(--qn-width) !important;
+  max-width: 100% !important;
   min-width: 0 !important;
-  opacity: 0.7;
+  margin: 0 auto !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* 左のいいね・ストック縦ボタン：本文の邪魔にならないよう非表示 */
+html.qn-on main > div > div:first-child:not(:has(article)) {
+  display: none !important;
 }
 
 /* ---- タイトル ---- */
 html.qn-on h1 {
+  width: 100% !important;
   font-size: 2rem !important;
   line-height: 1.5 !important;
   font-weight: 700 !important;
   letter-spacing: 0.01em;
   color: var(--qn-text) !important;
-  margin: 0 0 24px !important;
+  margin: 0 0 1.2em !important;
   word-break: normal !important;
   overflow-wrap: anywhere;
   writing-mode: horizontal-tb !important;
 }
 
-/* ---- 本文（Markdown部分） ---- */
+/* ---- 本文 ---- */
 html.qn-on .it-MdContent,
 html.qn-on #personal-public-article-body {
-  font-size: 16px !important;
+  font-size: 100% !important;
   line-height: 1.95 !important;
   color: var(--qn-text) !important;
+  width: 100% !important;
   max-width: 100% !important;
 }
 
@@ -123,7 +114,7 @@ html.qn-on .it-MdContent p {
 }
 
 html.qn-on .it-MdContent h2 {
-  font-size: 1.5rem !important;
+  font-size: 1.5em !important;
   font-weight: 700 !important;
   line-height: 1.5 !important;
   margin: 2.6em 0 1em !important;
@@ -131,14 +122,14 @@ html.qn-on .it-MdContent h2 {
   border: none !important;
 }
 html.qn-on .it-MdContent h3 {
-  font-size: 1.25rem !important;
+  font-size: 1.25em !important;
   font-weight: 700 !important;
   margin: 2em 0 0.8em !important;
   border: none !important;
 }
 html.qn-on .it-MdContent h4,
 html.qn-on .it-MdContent h5 {
-  font-size: 1.05rem !important;
+  font-size: 1.05em !important;
   font-weight: 700 !important;
   border: none !important;
 }
@@ -147,17 +138,17 @@ html.qn-on .it-MdContent h5 {
 html.qn-on .it-MdContent a {
   color: var(--qn-accent) !important;
   text-decoration: none !important;
-  border-bottom: 1px solid transparent;
+  border-bottom: 0.0625em solid transparent;
 }
 html.qn-on .it-MdContent a:hover {
   border-bottom-color: var(--qn-accent);
 }
 
-/* ---- 引用（noteの引用ブロック風） ---- */
+/* ---- 引用 ---- */
 html.qn-on .it-MdContent blockquote {
   margin: 1.8em 0 !important;
   padding: 0 0 0 1.2em !important;
-  border-left: 3px solid #cfcfcf !important;
+  border-left: 0.2em solid #cfcfcf !important;
   color: #555 !important;
   background: transparent !important;
 }
@@ -166,7 +157,7 @@ html.qn-on .it-MdContent blockquote {
 html.qn-on .it-MdContent pre,
 html.qn-on .it-MdContent .code-frame {
   background: var(--qn-code-bg) !important;
-  border-radius: 8px !important;
+  border-radius: 0.5em !important;
   border: none !important;
   box-shadow: none !important;
   overflow-x: auto !important;
@@ -180,7 +171,7 @@ html.qn-on .it-MdContent :not(pre) > code {
   background: #f0f0f0 !important;
   color: #d6336c !important;
   padding: 0.15em 0.4em !important;
-  border-radius: 4px !important;
+  border-radius: 0.25em !important;
   font-size: 0.9em !important;
 }
 
@@ -190,7 +181,7 @@ html.qn-on .it-MdContent iframe,
 html.qn-on .it-MdContent video {
   max-width: 100% !important;
   height: auto !important;
-  border-radius: 4px;
+  border-radius: 0.25em;
 }
 html.qn-on .it-MdContent table {
   border-collapse: collapse !important;
@@ -200,8 +191,8 @@ html.qn-on .it-MdContent table {
 }
 html.qn-on .it-MdContent th,
 html.qn-on .it-MdContent td {
-  border: 1px solid var(--qn-line) !important;
-  padding: 8px 12px !important;
+  border: 0.0625em solid var(--qn-line) !important;
+  padding: 0.5em 0.75em !important;
 }
 html.qn-on .it-MdContent th {
   background: #fafafa !important;
@@ -210,24 +201,21 @@ html.qn-on .it-MdContent th {
 /* ---- 区切り線 ---- */
 html.qn-on .it-MdContent hr {
   border: none !important;
-  border-top: 1px solid var(--qn-line) !important;
+  border-top: 0.0625em solid var(--qn-line) !important;
   margin: 3em 0 !important;
 }
 
-/* ---- 日付などのサブ要素は控えめに ---- */
+/* ---- 日付など ---- */
 html.qn-on time,
 html.qn-on [class*="Date"] {
   color: var(--qn-sub) !important;
 }
 
-/* ---- モバイル・狭い画面 ---- */
-@media (max-width: 900px) {
-  /* 左の縦ボタンが記事を圧迫しないよう、狭い画面では隠す */
-  html.qn-on main > div > div:first-child:not(:has(article)) {
-    display: none !important;
-  }
+/* ---- 狭い画面（em指定のブレークポイント） ---- */
+@media (max-width: 56em) {
+  html.qn-on { --qn-width: 90%; }
 }
-@media (max-width: 600px) {
+@media (max-width: 38em) {
+  html.qn-on { --qn-width: 94%; }
   html.qn-on h1 { font-size: 1.5rem !important; }
-  html.qn-on main { padding: 20px 14px 72px !important; }
 }
