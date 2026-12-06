@@ -22,7 +22,7 @@ qiita-note-ui/
 ### ブックマークレット
 
 ```
-javascript:(function(){var B='https://cdn.jsdelivr.net/gh/YOUR_NAME/qiita-note-ui@main/';var s=document.createElement('script');s.src=B+'loader.js';s.dataset.base=B;document.head.appendChild(s);})();
+javascript:(function(){var B='https://cdn.jsdelivr.net/gh/short-coder/qiita-note-ui@main/';var s=document.createElement('script');s.src=B+'loader.js';s.dataset.base=B;document.head.appendChild(s);})();
 ```
 
 ## なぜ raw.githubusercontent.com ではなく jsDelivr？
