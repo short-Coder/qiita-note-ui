@@ -1,0 +1,180 @@
+/* ===== Qiita → note風UI =====
+ * Qiitaのクラス名はビルドごとにハッシュ化されるため、
+ * 安定している要素名・id・部分一致セレクタを中心に書いています。
+ * 崩れた箇所は DevTools で確認して、このファイルだけ直せばOKです。
+ */
+
+html.qn-on {
+  --qn-bg: #ffffff;
+  --qn-text: #222222;
+  --qn-sub: #808080;
+  --qn-line: #e6e6e6;
+  --qn-accent: #41c9b4;       /* noteのグリーン */
+  --qn-code-bg: #f5f5f5;
+  --qn-width: 700px;
+}
+
+/* ---- 全体 ---- */
+html.qn-on body {
+  background: var(--qn-bg) !important;
+  color: var(--qn-text) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- ヘッダー（noteのように白く薄く） ---- */
+html.qn-on header {
+  background: var(--qn-bg) !important;
+  color: var(--qn-text) !important;
+  border-bottom: 1px solid var(--qn-line) !important;
+  box-shadow: none !important;
+}
+html.qn-on header a,
+html.qn-on header button {
+  color: var(--qn-text) !important;
+}
+
+/* ---- サイドバー・右カラムは非表示にして1カラム化 ---- */
+html.qn-on aside,
+html.qn-on [class*="Sidebar"],
+html.qn-on [class*="sidebar"] {
+  display: none !important;
+}
+
+html.qn-on main {
+  max-width: var(--qn-width) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 32px 16px 96px !important;
+  background: transparent !important;
+}
+
+/* ---- 記事カード類のフラット化 ---- */
+html.qn-on article,
+html.qn-on main > div,
+html.qn-on main section {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* ---- タイトル ---- */
+html.qn-on h1 {
+  font-size: 2rem !important;
+  line-height: 1.5 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+  color: var(--qn-text) !important;
+  margin: 0 0 24px !important;
+}
+
+/* ---- 本文（Markdown部分） ---- */
+html.qn-on .it-MdContent,
+html.qn-on #personal-public-article-body {
+  font-size: 16px !important;
+  line-height: 1.95 !important;
+  color: var(--qn-text) !important;
+}
+
+html.qn-on .it-MdContent p {
+  margin: 0 0 1.8em !important;
+}
+
+html.qn-on .it-MdContent h2 {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  margin: 2.6em 0 1em !important;
+  padding: 0 !important;
+  border: none !important;
+}
+html.qn-on .it-MdContent h3 {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  margin: 2em 0 0.8em !important;
+  border: none !important;
+}
+html.qn-on .it-MdContent h4,
+html.qn-on .it-MdContent h5 {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  border: none !important;
+}
+
+/* ---- リンク ---- */
+html.qn-on .it-MdContent a {
+  color: var(--qn-accent) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid transparent;
+}
+html.qn-on .it-MdContent a:hover {
+  border-bottom-color: var(--qn-accent);
+}
+
+/* ---- 引用（noteの引用ブロック風） ---- */
+html.qn-on .it-MdContent blockquote {
+  margin: 1.8em 0 !important;
+  padding: 0 0 0 1.2em !important;
+  border-left: 3px solid #cfcfcf !important;
+  color: #555 !important;
+  background: transparent !important;
+}
+
+/* ---- コード ---- */
+html.qn-on .it-MdContent pre,
+html.qn-on .it-MdContent .code-frame {
+  background: var(--qn-code-bg) !important;
+  border-radius: 8px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html.qn-on .it-MdContent pre code {
+  background: transparent !important;
+  padding: 0 !important;
+}
+html.qn-on .it-MdContent :not(pre) > code {
+  background: #f0f0f0 !important;
+  color: #d6336c !important;
+  padding: 0.15em 0.4em !important;
+  border-radius: 4px !important;
+  font-size: 0.9em !important;
+}
+
+/* ---- 画像・テーブル ---- */
+html.qn-on .it-MdContent img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 4px;
+}
+html.qn-on .it-MdContent table {
+  border-collapse: collapse !important;
+  width: 100%;
+}
+html.qn-on .it-MdContent th,
+html.qn-on .it-MdContent td {
+  border: 1px solid var(--qn-line) !important;
+  padding: 8px 12px !important;
+}
+html.qn-on .it-MdContent th {
+  background: #fafafa !important;
+}
+
+/* ---- 区切り線 ---- */
+html.qn-on .it-MdContent hr {
+  border: none !important;
+  border-top: 1px solid var(--qn-line) !important;
+  margin: 3em 0 !important;
+}
+
+/* ---- 目次などのサブ要素は控えめに ---- */
+html.qn-on time,
+html.qn-on [class*="Date"] {
+  color: var(--qn-sub) !important;
+}
+
+/* ---- モバイル ---- */
+@media (max-width: 600px) {
+  html.qn-on h1 { font-size: 1.5rem !important; }
+  html.qn-on main { padding: 20px 14px 72px !important; }
+}
